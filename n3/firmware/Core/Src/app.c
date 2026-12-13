@@ -78,7 +78,7 @@ extern UART_HandleTypeDef huart2;
 #define NTC_BETA           3950.0f
 #define R_FIXED            10000.0f
 
-/* Icepak transient fit (cooling/ansys/results/heatup_Motor_v2_HeatUp_fit.json):
+/* Icepak transient fit (n3/ansys/results/heatup_Motor_v2_HeatUp_fit.json):
  * R_ca 8.83 K/W, C 120 J/K split winding 30 / case 90, R_wc 1.38 K/W (n = 0 fit, superseded below).
  * fan_gain = R_ca(natural) / R_ca(v) from the Icepak cross-flow sweep (ansys/results/fan_sweep.csv,
  *   9 speeds 0.25..5 m/s: 0.5 -> 1.530, 1 -> 1.801, 2 -> 2.067, 5 -> 2.527; R_wc stays 1.396 K/W;

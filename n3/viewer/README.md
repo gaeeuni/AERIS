@@ -5,7 +5,7 @@ N3의 트윈 값과 Icepak에서 미리 구한 온도 분포를 합쳐 모터 �
 ![3D 온도 화면](../docs/images/viewer_3d.png)
 
 ## 실행
-`cooling/` 폴더에서 실행합니다.
+`n3/` 폴더에서 실행합니다.
 ```bash
 python tools/serial_logger.py --3d                                              # 그래프와 함께, N3 실시간
 python viewer/twin_viewer.py --replay data/heat_20261213_000513.csv --speed 10  # 기록 재생

@@ -3,7 +3,7 @@
  * Usage: sh run.sh */
 #include <stdio.h>
 #include <string.h>
-#include "../../../zybo/sw/src/a135.h"
+#include "../../zybo/sw/src/a135.h"
 #include "fan_proto.h"
 #include "therm_health.h"
 

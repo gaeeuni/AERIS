@@ -4,7 +4,7 @@ Post-process a solved steady case of motor_17HS4023.aedt.
 Run:  python post_steady.py [--port 9332] [--setup Steady] [--keep-open]
   --port       attach to an AEDT session already running with gRPC on that port
                (otherwise a new AEDT Student session is started)
-Writes cooling/ansys/results/:
+Writes n3/ansys/results/:
   steady_monitors_<design>_<setup>.json   monitor-point temperatures [degC] + mesh count
   profile_<design>_<setup>.prof          solver profile (contains mesh element count)
   summary_<design>_<setup>*.csv          per-object min/max/mean temperature

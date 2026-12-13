@@ -3,7 +3,7 @@
 # The real C files of the boards are built for Cortex-M0 and run in thumb_sim.py, so no PC C compiler is needed.
 cd "$(dirname "$0")" || exit 1
 G="${ARM_GCC:-$(ls -d /c/ST/STM32CubeIDE_*/STM32CubeIDE/plugins/*gnu-tools*/tools/bin 2>/dev/null | head -1)/arm-none-eabi-gcc}"
-N3=../N3_TMU/Core N4=../N4_Fan/Core
+N3=../firmware/Core N4=../../n4/firmware/Core
 export PYTHONIOENCODING=utf-8
 build() {
   out=$1; shift

@@ -1,6 +1,6 @@
 # N3 (TMU) ↔ N4 (CMU) 통신 규격
 
-코드: N3 `firmware/N3_TMU/Core/Src/fan_proto.c`, `fan_link.c` · N4 `firmware/N4_Fan/Core/Src/fan_app.c`
+코드: N3 `firmware/Core/Src/fan_proto.c`, `fan_link.c` · N4 [`n4/firmware/Core/Src/fan_app.c`](../../n4/firmware/Core/Src/fan_app.c)
 
 ## 배선
 | N3 | N4 | |

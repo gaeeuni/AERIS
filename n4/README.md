@@ -1,14 +1,18 @@
-# N4 (CMU) 펌웨어 - 팬 제어와 회전수 감시
+# AERIS - N4 (CMU): 팬 제어와 회전수 감시
 
-NUCLEO-F103RB, FreeRTOS. STM32CubeIDE 프로젝트 이름은 `Fan`입니다.
+N3가 요청한 세기로 팬을 돌리고, 실제 회전수를 재서 N3에 알려 줍니다. N3가 끊기면 팬을 스스로 100 %로 돌립니다.
+
+냉각 시스템 전체의 구조, 결과, 시연 방법은 **[N3 문서](../n3/README.md)**에 있습니다.
+
+NUCLEO-F103RB, FreeRTOS. STM32CubeIDE에서 `n4/firmware`를 열고, 프로젝트 이름은 `Fan`입니다.
 **바탕은 팀원이 만든 팬 제어 코드**이고, 냉각 담당이 아래 "고치고 더한 것"을 작업했습니다.
 
 | 파일 | 내용 |
 |---|---|
-| `Core/Src/fan_app.c` | 태스크, 팬 PWM, 회전수 판정, N3 통신, 콘솔 |
-| `Core/Src/fan_led.c` | 팬 LED(ARGB) 구동 (TIM3 + DMA) |
+| `firmware/Core/Src/fan_app.c` | 태스크, 팬 PWM, 회전수 판정, N3 통신, 콘솔 |
+| `firmware/Core/Src/fan_led.c` | 팬 LED(ARGB) 구동 (TIM3 + DMA) |
 
-N3와의 통신은 [ICD_N3_N4.md](../../docs/ICD_N3_N4.md)를 보세요.
+N3와의 통신은 [ICD_N3_N4.md](../n3/docs/ICD_N3_N4.md)를 보세요.
 
 ## 배선
 | 연결 | 핀 |
@@ -61,3 +65,4 @@ N3와의 통신은 [ICD_N3_N4.md](../../docs/ICD_N3_N4.md)를 보세요.
 ## 주의
 - PB5(릴레이)와 PA6, TIM3, DMA1 채널 3(LED)은 코드에서 직접 설정합니다. `Fan.ioc`에는 없으니 다른 곳에 쓰지 마세요.
 - `gBootId`는 다시 켜도 거의 같은 값입니다. N3는 0이 아닌지(한 번이라도 통신했는지)만 보므로 N4가 다시 켜진 것은 알 수 없습니다.
+- `firmware/Drivers`와 `Middlewares`는 STM32CubeMX가 생성한 ST, Arm, FreeRTOS 코드이며 각 폴더의 라이선스를 따릅니다.

@@ -15,7 +15,7 @@
  * Prediction: for every fan mode the model is run forward (horizon) and to steady state,
  *   giving the recommended (lowest sufficient) fan mode and a health level.
  *
- * Pure C, no RTOS / HAL calls: the same code is mirrored in cooling/model/twin_ref.py.
+ * Pure C, no RTOS / HAL calls: the same code is mirrored in n3/model/twin_ref.py.
  */
 #ifndef TWIN_H
 #define TWIN_H

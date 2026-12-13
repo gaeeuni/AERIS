@@ -1,6 +1,6 @@
 # 열 디지털 트윈 모델
 
-코드: `firmware/N3_TMU/Core/Src/twin.c` (보드), `model/twin_ref.py` (같은 알고리즘의 파이썬판)
+코드: `firmware/Core/Src/twin.c` (보드), `model/twin_ref.py` (같은 알고리즘의 파이썬판)
 
 ## 모델
 모터를 권선과 케이스 두 덩어리로 봅니다.

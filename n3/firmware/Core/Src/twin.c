@@ -1,4 +1,4 @@
-/* twin.c — 2-node RC thermal twin (dT-dependent natural convection) + 3-state EKF (see twin.h). Mirror: cooling/model/twin_ref.py */
+/* twin.c — 2-node RC thermal twin (dT-dependent natural convection) + 3-state EKF (see twin.h). Mirror: n3/model/twin_ref.py */
 #include "twin.h"
 
 #include <math.h>

@@ -1,4 +1,4 @@
-# AERIS - 냉각 시스템과 열 디지털 트윈 (N3, N4)
+# AERIS - N3 (TMU): 열 디지털 트윈과 냉각 시스템
 
 모터를 엔진 대신 가열하고, 온도를 재서 팬으로 식힙니다.
 N3 보드에서 도는 **열 디지털 트윈**이 잴 수 없는 권선 온도를 추정하고 10분 뒤 온도를 예측합니다.
@@ -19,7 +19,8 @@ flowchart LR
     N3 -->|USB 시리얼| PC["PC 그래프, 3D 화면"]
 ```
 
-N1~N4는 모두 NUCLEO-F103RB 보드입니다. 이 폴더는 냉각을 맡은 N3, N4와 PC 프로그램이고, N1, N2, Zybo는 비행을 맡습니다.
+N1~N4는 모두 NUCLEO-F103RB 보드입니다. N3와 N4가 냉각을, N1, N2, Zybo가 비행을 맡습니다.
+이 폴더에는 N3 펌웨어와 트윈 관련 PC 프로그램이 있고, 팬을 돌리는 N4는 [`n4/`](../n4/README.md)에 있습니다.
 
 ## 온도 스위치와 다른 점
 
@@ -54,25 +55,25 @@ N1~N4는 모두 NUCLEO-F103RB 보드입니다. 이 폴더는 냉각을 맡은 N3
 
 | 폴더 | 내용 |
 |---|---|
-| [`firmware/N3_TMU/`](firmware/N3_TMU/README.md) | N3 펌웨어: 센서, 트윈, 고장 판단, N1/N4 통신 (STM32CubeIDE 프로젝트) |
-| [`firmware/N4_Fan/`](firmware/N4_Fan/README.md) | N4 펌웨어: 팬 PWM, 회전수 감시, 팬 LED (STM32CubeIDE 프로젝트) |
-| `firmware/test/` | 보드 없이 PC에서 하는 시험 |
+| [`firmware/`](firmware/README.md) | N3 펌웨어: 센서, 트윈, 고장 판단, N1/N4 통신 (STM32CubeIDE 프로젝트) |
+| `test/` | 보드 없이 PC에서 하는 시험 (N3와 N4의 실제 코드 사용) |
 | `model/` | 트윈의 파이썬판과 파라미터 피팅 |
 | `ansys/` | Icepak 열해석 자동화 스크립트와 결과 |
 | [`viewer/`](viewer/README.md) | 3D 온도 화면 |
 | `tools/` | 실시간 그래프, 보고서 그림, 통신 시험 도구 |
 | `data/` | 가열 시험 기록 (CSV, 1초 간격) |
 | `docs/` | 트윈 모델, 통신 규격, 열해석, 시험 기록 |
+| [`../n4/`](../n4/README.md) | N4 펌웨어: 팬 PWM, 회전수 감시, 팬 LED |
 
 문서: [트윈 모델](docs/TWIN_MODEL.md) · [회항 요청 규격 (N3 → N1)](docs/ICD_THERM_HEALTH.md) · [N3 ↔ N4 규격](docs/ICD_N3_N4.md) · [열해석](docs/ICEPAK.md) · [시험 기록](docs/EXPERIMENTS.md)
 
 ## 실행
 
 **펌웨어** (STM32CubeIDE 1.19, NUCLEO-F103RB 2대)
-1. *File → Import → Existing Projects into Workspace*에서 `firmware/N3_TMU`와 `firmware/N4_Fan`을 엽니다. N4의 프로젝트 이름은 `Fan`입니다.
+1. *File → Import → Existing Projects into Workspace*에서 `n3/firmware`와 `n4/firmware`를 엽니다. 프로젝트 이름은 `N3_TMU`와 `Fan`입니다.
 2. 빌드해서 각 보드에 올립니다. 한글이 들어간 경로에서는 빌드가 안 될 수 있으니 영문 경로에 두세요.
 
-**PC 화면** (Python 3)
+**PC 화면** (Python 3, `n3/` 폴더에서 실행)
 ```bash
 pip install -r requirements.txt
 python tools/serial_logger.py --3d                                                  # 보드 연결: 그래프 + 3D
@@ -81,9 +82,9 @@ python viewer/twin_viewer.py --demo                                             
 ```
 N3 보드를 바꾸면 자동으로 찾지 못합니다. `tools/serial_logger.py`의 `N3_STLINK`를 새 보드 번호로 바꾸거나 `serial_logger.py COM3`처럼 포트를 직접 적으세요.
 
-**시험** (보드 필요 없음, STM32CubeIDE의 컴파일러와 Python 사용, Git Bash에서 실행)
+**시험** (보드 필요 없음, STM32CubeIDE의 컴파일러와 Python 사용, `n3/` 폴더에서 Git Bash로 실행)
 ```bash
-sh firmware/test/run.sh                  # 두 보드의 실제 C 코드 + 팀 공통 규약(zybo/sw/src/a135.h)
+sh test/run.sh                           # 두 보드의 실제 C 코드 + 팀 공통 규약(zybo/sw/src/a135.h)
 python model/twin_ref.py --validate      # 트윈을 Icepak 결과와 비교
 python tools/report_figures.py           # 시험 기록으로 그림과 오차 다시 계산
 ```
@@ -99,7 +100,7 @@ python tools/report_figures.py           # 시험 기록으로 그림과 오차 
 | N4 통신 | D8 (PA9, TX), D2 (PA10, RX), GND | N4 D2, D8, GND |
 | N1 통신 | PB10 (TX), PB11 (RX), GND | N1 PB11, PB10, GND |
 
-팬과 릴레이 배선은 [N4 문서](firmware/N4_Fan/README.md)에 있습니다.
+팬과 릴레이 배선은 [N4 문서](../n4/README.md)에 있습니다.
 
 **주의**
 - 전원은 모터(12 V)와 팬(12 V)을 나눠 씁니다. GND는 모두 연결합니다.
@@ -117,7 +118,7 @@ python tools/report_figures.py           # 시험 기록으로 그림과 오차 
 | `c` | 고장 끝내기. 팬이 정상이면 3초 뒤 정상으로 복귀 |
 | `a` / `0` `1` `2` | 팬 자동 / 팬 수동 (꺼짐, 50 %, 100 %) |
 
-전체 키는 [N3 문서](firmware/N3_TMU/README.md)에 있습니다.
+전체 키는 [펌웨어 문서](firmware/README.md)에 있습니다.
 
 ## FreeRTOS 사용 요소
 
@@ -143,5 +144,5 @@ Counting semaphore는 N3와 N4에 없습니다.
 - **개선할 점:** 팬이 켜졌을 때와 꺼졌을 때의 R_ca를 따로 추정하기
 
 ## 출처
-- N4 펌웨어는 팀원이 만든 팬 제어 코드가 바탕이고, 냉각 담당이 고치고 더한 내용은 [N4 문서](firmware/N4_Fan/README.md)에 적었습니다.
-- `firmware/*/Drivers`와 `Middlewares`는 STM32CubeMX가 생성한 ST, Arm, FreeRTOS 코드이며 각 폴더의 라이선스를 따릅니다.
+- N4 펌웨어는 팀원이 만든 팬 제어 코드가 바탕이고, 냉각 담당이 고치고 더한 내용은 [N4 문서](../n4/README.md)에 적었습니다.
+- `firmware/Drivers`와 `Middlewares`는 STM32CubeMX가 생성한 ST, Arm, FreeRTOS 코드이며 각 폴더의 라이선스를 따릅니다.

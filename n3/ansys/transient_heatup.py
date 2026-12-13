@@ -4,7 +4,7 @@ Transient heat-up of the 17HS4023 v2 model (natural convection, no fan).
 Run:  python transient_heatup.py [--power 3.92] [--stop 3600] [--dt 10] [--design Motor_v2_HeatUp]
 Builds a new transient design with the same geometry/assumptions as Motor_v2
 (build_motor_model.build(v2=True)), solves 0..stop s with constant power and writes
-cooling/ansys/results/heatup_<design>.csv  (time_s, T_winding, T_case, T_ambient in degC)
+n3/ansys/results/heatup_<design>.csv  (time_s, T_winding, T_case, T_ambient in degC)
 plus the raw monitor dump heatup_<design>_raw.json.
 Temperature fields are saved every --save-every steps (for the 3D pattern / POD step later).
 """

@@ -1,14 +1,14 @@
 # N3 (TMU) 펌웨어 - 온도 측정, 디지털 트윈, 고장 판단
 
-NUCLEO-F103RB, FreeRTOS. 직접 작성한 코드는 `Core/Src`의 아래 파일이고, 나머지는 CubeMX가 만든 코드입니다.
+NUCLEO-F103RB, FreeRTOS. STM32CubeIDE 프로젝트 이름은 `N3_TMU`입니다. 직접 작성한 코드는 `Core/Src`의 아래 파일이고, 나머지는 CubeMX가 만든 코드입니다.
 
 | 파일 | 내용 |
 |---|---|
 | `app.c` | 태스크, 센서 읽기, 명령, 보호, 고장 버튼, CSV 출력 |
-| `twin.c` | 열 디지털 트윈 ([모델 설명](../../docs/TWIN_MODEL.md)) |
-| `therm_health.c` | 회항 요청 판단, 비행 쪽 메시지 만들기와 해석 ([규격](../../docs/ICD_THERM_HEALTH.md)) |
+| `twin.c` | 열 디지털 트윈 ([모델 설명](../docs/TWIN_MODEL.md)) |
+| `therm_health.c` | 회항 요청 판단, 비행 쪽 메시지 만들기와 해석 ([규격](../docs/ICD_THERM_HEALTH.md)) |
 | `gw_link.c` | N1과 통신 (USART3) |
-| `fan_proto.c`, `fan_link.c` | N4와 통신 (USART1), 팬 켜는 온도 ([규격](../../docs/ICD_N3_N4.md)) |
+| `fan_proto.c`, `fan_link.c` | N4와 통신 (USART1), 팬 켜는 온도 ([규격](../docs/ICD_N3_N4.md)) |
 | `ds18b20.c` | 주변 온도 센서 (1-Wire) |
 
 `twin.c`, `therm_health.c`, `fan_proto.c`는 RTOS와 HAL을 쓰지 않아 PC에서도 시험할 수 있습니다 (`../test/run.sh`).

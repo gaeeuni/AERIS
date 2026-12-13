@@ -2,7 +2,7 @@
 
 N3가 냉각 고장을 판단해 알리고, 회항은 비행 쪽이 결정합니다. 경로는 **N3 → N1 → N2 → Zybo**입니다.
 
-코드: `firmware/N3_TMU/Core/Src/therm_health.c` (판단, 프레임), `gw_link.c` (송수신 태스크)
+코드: `firmware/Core/Src/therm_health.c` (판단, 프레임), `gw_link.c` (송수신 태스크)
 N1 → N2 → Zybo 구간은 [`zybo/docs/ICD_r136.md`](../../zybo/docs/ICD_r136.md)를 따릅니다.
 
 ## 언제 회항을 요청하나

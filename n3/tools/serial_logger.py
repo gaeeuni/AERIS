@@ -1,6 +1,6 @@
 """
 PC monitor / logger for the N3 (TMU) thermal-twin firmware: reads the CSV stream from the
-ST-Link virtual COM port, saves it to cooling/data/heat_<timestamp>.csv and shows a live view.
+ST-Link virtual COM port, saves it to n3/data/heat_<timestamp>.csv and shows a live view.
 
 Run:   python serial_logger.py --3d            graph + 3D temperature field together (N3 port found automatically)
        python serial_logger.py COM3            graph only (ports: --list)

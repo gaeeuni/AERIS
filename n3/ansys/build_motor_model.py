@@ -4,7 +4,7 @@
 Run:  python build_motor_model.py [--power 3.92] [--solve]
 Opens AEDT Student 2025 R2 (GUI), builds the model, saves
 ~/Documents/Ansoft/cooling_twin/motor_17HS4023.aedt, optionally solves a steady-state case
-and writes results to cooling/ansys/results/.
+and writes results to n3/ansys/results/.
 
 Geometry (mm) - simplified, values are ASSUMPTIONS until measured on the real motor:
   body 42.3 x 42.3 x 23 (axis along +X)
