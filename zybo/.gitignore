@@ -1,0 +1,35 @@
+# Vivado / Vitis / HLS generated
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+.Xil/
+prj/
+ws/
+.metadata/
+_ide/
+*.jou
+*.str
+
+# build output
+build/
+sim/sim/
+*.o
+*.elf
+*.d
+
+# logs, backups
+*.log
+*.bak
+*.orig
+bak_*/
+
+# Python, editors, OS
+__pycache__/
+*.pyc
+.vscode/
+.DS_Store
+._*
+Thumbs.db
