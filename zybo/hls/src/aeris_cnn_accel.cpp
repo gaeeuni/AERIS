@@ -120,31 +120,29 @@ void aeris_cnn_accel(
     }
 
     // 2단계: 4단 Conv3x3 Stride=2 백본 추론 (원본과 동일한 크기/시프트)
-    conv3x3_s2_relu<1,  96, 160, 8,  48, 80>(feat0, feat1, CONV1_W, CONV1_B, 7);
-    conv3x3_s2_relu<8,  48, 80,  16, 24, 40>(feat1, feat2, CONV2_W, CONV2_B, 7);
-    conv3x3_s2_relu<16, 24, 40,  32, 12, 20>(feat2, feat3, CONV3_W, CONV3_B, 7);
-    conv3x3_s2_relu<32, 12, 20,  32, 6,  10>(feat3, feat4, CONV4_W, CONV4_B, 7);
+    conv3x3_s2_relu<1,  96, 160, 8,  48, 80>(feat0, feat1, CONV1_W, CONV1_B, CONV1_SHIFT);
+    conv3x3_s2_relu<8,  48, 80,  16, 24, 40>(feat1, feat2, CONV2_W, CONV2_B, CONV2_SHIFT);
+    conv3x3_s2_relu<16, 24, 40,  32, 12, 20>(feat2, feat3, CONV3_W, CONV3_B, CONV3_SHIFT);
+    conv3x3_s2_relu<32, 12, 20,  32, 6,  10>(feat3, feat4, CONV4_W, CONV4_B, CONV4_SHIFT);
 
-    // 3단계 (v2): 세로(높이 6)만 평균 풀링하여 가로 10칸 공간 정보 보존 (32채널 x 10칸 = 320차원)
-    int32_t gap[320];
+    // 3단계 (v3): 세로 2칸씩 평균(6 -> 3), 가로 10칸 유지 (32채널 x 3 x 10 = 960차원, 순서 [c][h][w])
+    int32_t gap[960];
     for (int c = 0; c < 32; c++) {
-        for (int w = 0; w < 10; w++) {
-            int32_t sum = 0;
-            for (int h = 0; h < 6; h++) {
+        for (int h = 0; h < 3; h++) {
+            for (int w = 0; w < 10; w++) {
                 #pragma HLS PIPELINE II=1
-                sum += feat4[c][h][w];
+                gap[(c * 3 + h) * 10 + w] = ((int32_t)feat4[c][2 * h][w] + (int32_t)feat4[c][2 * h + 1][w]) >> 1;
             }
-            gap[c * 10 + w] = sum / 6;
         }
     }
 
-    // 4단계 (v2): Head Fully-Connected (320 -> 3)
+    // 4단계 (v3): Head Fully-Connected (960 -> 3)
     float logits[3];
     for (int o = 0; o < 3; o++) {
         int32_t acc = FC_LINE_B[o];
-        for (int i = 0; i < 320; i++) {
+        for (int i = 0; i < 960; i++) {
             #pragma HLS PIPELINE II=1
-            acc += gap[i] * (int32_t)FC_LINE_W[o * 320 + i];
+            acc += gap[i] * (int32_t)FC_LINE_W[o * 960 + i];
         }
         logits[o] = (float)acc * FC_LINE_INV_SCALE;
     }
@@ -156,7 +154,7 @@ void aeris_cnn_accel(
 
     float lat_norm  = tanhf(logits[1]);          // -1.0 ~ +1.0
     float tilt_norm = tanhf(logits[2]);          // -1.0 ~ +1.0
-    float tilt_deg  = tilt_norm * 45.0f;         // -45.0 ~ +45.0 deg
+    float tilt_deg  = tilt_norm * 75.0f;         // -75.0 ~ +75.0 deg (v3)
 
     *out_detected      = detected;
     *out_conf_pct      = conf_pct;

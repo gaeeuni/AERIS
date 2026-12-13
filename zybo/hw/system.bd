@@ -36,7 +36,6 @@
       "runway_proc_0": "",
       "axi_uartlite_0": "",
       "axi_gpio_0": "",
-      "cnn_0": "",
       "bcast_0": "",
       "vdma_0": "",
       "vtc_0": "",
@@ -49,7 +48,8 @@
           "auto_pc": ""
         }
       },
-      "one_0": ""
+      "one_0": "",
+      "cnn_0": ""
     },
     "interface_ports": {
       "DDR": {
@@ -2582,7 +2582,7 @@
                 "value_src": "constant"
               },
               "FREQ_HZ": {
-                "value": "100000000",
+                "value": "1e+08",
                 "value_src": "user_prop"
               },
               "CLK_DOMAIN": {
@@ -2625,7 +2625,7 @@
                 "value_src": "constant"
               },
               "FREQ_HZ": {
-                "value": "100000000",
+                "value": "1e+08",
                 "value_src": "user_prop"
               },
               "ID_WIDTH": {
@@ -2818,7 +2818,7 @@
                 "value_src": "constant"
               },
               "FREQ_HZ": {
-                "value": "100000000",
+                "value": "1e+08",
                 "value_src": "user_prop"
               },
               "CLK_DOMAIN": {
@@ -2895,12 +2895,6 @@
             "value": "1"
           }
         }
-      },
-      "cnn_0": {
-        "vlnv": "xilinx.com:hls:aeris_cnn_accel:1.0",
-        "xci_name": "system_cnn_0_0",
-        "xci_path": "ip\\system_cnn_0_0\\system_cnn_0_0.xci",
-        "inst_hier_path": "cnn_0"
       },
       "bcast_0": {
         "vlnv": "xilinx.com:ip:axis_broadcaster:1.1",
@@ -3403,6 +3397,12 @@
         "xci_name": "system_one_0_0",
         "xci_path": "ip\\system_one_0_0\\system_one_0_0.xci",
         "inst_hier_path": "one_0"
+      },
+      "cnn_0": {
+        "vlnv": "xilinx.com:hls:aeris_cnn_accel:1.0",
+        "xci_name": "system_cnn_0_0",
+        "xci_path": "ip\\system_cnn_0_0\\system_cnn_0_0.xci",
+        "inst_hier_path": "cnn_0"
       }
     },
     "interface_nets": {
@@ -3613,7 +3613,6 @@
           "ps7_0_axi_periph/M02_ACLK",
           "axi_gpio_0/s_axi_aclk",
           "ps7_0_axi_periph/M03_ACLK",
-          "cnn_0/ap_clk",
           "bcast_0/aclk",
           "vdma_0/s_axi_lite_aclk",
           "vdma_0/m_axi_mm2s_aclk",
@@ -3625,7 +3624,8 @@
           "ps7_0_axi_periph/M05_ACLK",
           "axi_ic_hp1/ACLK",
           "axi_ic_hp1/S00_ACLK",
-          "axi_ic_hp1/M00_ACLK"
+          "axi_ic_hp1/M00_ACLK",
+          "cnn_0/ap_clk"
         ]
       },
       "processing_system7_0_FCLK_RESET0_N": {
@@ -3667,12 +3667,12 @@
           "axi_ic_hp1/ARESETN",
           "axi_ic_hp1/S00_ARESETN",
           "axi_ic_hp1/M00_ARESETN",
-          "cnn_0/ap_rst_n",
           "bcast_0/aresetn",
           "vdma_0/axi_resetn",
           "vout_0/aresetn",
           "ps7_0_axi_periph/M04_ARESETN",
-          "ps7_0_axi_periph/M05_ARESETN"
+          "ps7_0_axi_periph/M05_ARESETN",
+          "cnn_0/ap_rst_n"
         ]
       },
       "spi_miso_1": {

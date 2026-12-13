@@ -1,4 +1,4 @@
-"""Bit-level Python reference of aeris_cnn_accel (v2) for checking the HLS C simulation.
+"""Bit-level Python reference of aeris_cnn_accel (v3) for checking the HLS C simulation.
 usage: python cnn_ref.py img1.raw [img2.raw ...]"""
 import re, sys
 import numpy as np
@@ -12,10 +12,13 @@ def arr(name, dtype):
 def scal(name):
     return np.float32(re.search(r"#define " + name + r" ([0-9.eE+-]+)f", hdr).group(1))
 
+def scal_int(name):
+    return re.search(r"#define " + name + r" (\d+)", hdr).group(1)
+
 W = {1: arr("CONV1_W", np.int64).reshape(8, 1, 3, 3), 2: arr("CONV2_W", np.int64).reshape(16, 8, 3, 3),
      3: arr("CONV3_W", np.int64).reshape(32, 16, 3, 3), 4: arr("CONV4_W", np.int64).reshape(32, 32, 3, 3)}
 B = {i: arr("CONV%d_B" % i, np.int64) for i in range(1, 5)}
-FCW = arr("FC_LINE_W", np.int64).reshape(3, 320)
+FCW = arr("FC_LINE_W", np.int64).reshape(3, 960)
 FCB = arr("FC_LINE_B", np.int64)
 INV = scal("FC_LINE_INV_SCALE")
 
@@ -39,15 +42,15 @@ def run(raw):
     f0 = np.clip((s >> 3) - 128, -128, 127)[None]
     x = f0
     for i in range(1, 5):
-        x = conv(x, W[i], B[i])
-    gap = (x.sum(axis=1) // 6).reshape(320)               # [c][w] -> c*10+w
+        x = conv(x, W[i], B[i], int(scal_int("CONV%d_SHIFT" % i)))
+    gap = ((x[:, 0::2, :] + x[:, 1::2, :]) >> 1).reshape(960)   # [c][h][w]
     acc = FCB + FCW @ gap
     lg = acc.astype(np.float32) * INV
     prob = np.float32(1.0) / (np.float32(1.0) + np.exp(-lg[0]).astype(np.float32))
     conf = int(prob * np.float32(100.0))
     det = 1 if conf >= 50 else 0
     lat = int(np.tanh(lg[1]).astype(np.float32) * np.float32(32767.0)) if det else 0
-    tilt = int(np.tanh(lg[2]).astype(np.float32) * np.float32(45.0) * np.float32(100.0)) if det else 0
+    tilt = int(np.tanh(lg[2]).astype(np.float32) * np.float32(75.0) * np.float32(100.0)) if det else 0
     return det, conf, lat, tilt, lg
 
 if __name__ == "__main__":
