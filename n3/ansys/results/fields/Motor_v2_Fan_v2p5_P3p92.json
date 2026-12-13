@@ -1,0 +1,13 @@
+{
+ "design": "Motor_v2_Fan",
+ "setup": "Steady : SteadyState",
+ "v_mps": 2.5,
+ "power_W": 3.92,
+ "T_winding": 44.094445800781216,
+ "T_case": 38.62288818359383,
+ "T_ambient": 22.000024414062523,
+ "inlet": "-Y cross-flow",
+ "tag": "Motor_v2_Fan_v2p5_P3p92",
+ "field_T_winding_pt": 44.09442960778064,
+ "field_T_case_pt": 38.62287957176791
+}

@@ -1,0 +1,13 @@
+{
+ "design": "Motor_v2_FanHeatUp",
+ "setup": "HeatUp : Transient",
+ "v_mps": 2.0,
+ "power_W": 3.92,
+ "time_s": 1200,
+ "T_winding": 41.52654418945315,
+ "T_case": 36.2061706542969,
+ "T_ambient": 22.000115966796898,
+ "tag": "Motor_v2_FanHeatUp_v2_P3p92_t1200",
+ "field_T_winding_pt": 41.52654356664543,
+ "field_T_case_pt": 36.206173101357
+}

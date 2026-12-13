@@ -1,0 +1,11 @@
+{
+  "source": "heatup_Motor_v2_HeatUp.csv",
+  "power_W": 3.92,
+  "dT_case_inf_K": 34.61,
+  "tau_s": 1062.5,
+  "tau_min": 17.7,
+  "R_ca_K_per_W": 8.83,
+  "C_J_per_K": 120.3,
+  "R_wc_K_per_W_end": 1.376,
+  "fit_rmse_K": 0.223
+}

@@ -1,0 +1,14 @@
+{
+ "design": "Motor_v2_FanPower",
+ "setup": "Steady : SteadyState",
+ "v_mps": 0.0,
+ "power_W": 6.0,
+ "T_winding": 77.24575195312502,
+ "T_case": 68.93752441406252,
+ "T_ambient": 22.069482421875023,
+ "inlet": "-Y cross-flow",
+ "note": "v=0 in a fan design: ZeroEquation turbulence + zero-velocity inlet face (= wall); NOT comparable with Motor_v2 natural convection (laminar, all faces open) - compare only within the same design (e.g. 2 W vs 6 W)",
+ "tag": "Motor_v2_FanPower_v0_P6",
+ "field_T_winding_pt": 77.24576254085622,
+ "field_T_case_pt": 68.93752181976654
+}

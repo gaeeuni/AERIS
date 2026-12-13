@@ -1,0 +1,7 @@
+* text=auto
+*.sh text eol=lf
+*.npz binary
+*.png binary
+firmware/Drivers/** linguist-vendored
+firmware/Middlewares/** linguist-vendored
+ansys/results/** linguist-generated

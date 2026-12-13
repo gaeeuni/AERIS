@@ -1,0 +1,8 @@
+numpy
+scipy
+matplotlib
+pyserial
+pyvista
+# only for tools/record_windows.py (Windows)
+pillow
+imageio[ffmpeg]

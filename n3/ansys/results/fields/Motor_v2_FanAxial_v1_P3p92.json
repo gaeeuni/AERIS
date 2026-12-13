@@ -1,0 +1,13 @@
+{
+ "design": "Motor_v2_FanAxial",
+ "setup": "Steady : SteadyState",
+ "v_mps": 1.0,
+ "power_W": 3.92,
+ "T_winding": 47.46807250976565,
+ "T_case": 41.98235473632815,
+ "T_ambient": 22.00228271484383,
+ "inlet": "-X axial",
+ "tag": "Motor_v2_FanAxial_v1_P3p92",
+ "field_T_winding_pt": 47.468075000996514,
+ "field_T_case_pt": 41.98236876643389
+}
