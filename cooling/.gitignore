@@ -1,0 +1,24 @@
+# STM32CubeIDE build output and personal settings
+Debug/
+Release/
+*.launch
+.metadata/
+language.settings.xml
+
+# PC tests, Python
+*.elf
+__pycache__/
+*.pyc
+
+# recordings and viewer pictures (too large / regenerated)
+video/
+viewer/screenshots/
+
+# Ansys
+*.aedt
+*.aedtresults/
+*.lock
+
+# model/fit_fan.py output (the picture in the documents is docs/images/fan_gain_fit.png)
+ansys/results/fan_gain_fit.h
+ansys/results/fan_gain_fit*.png

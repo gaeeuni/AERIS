@@ -1,0 +1,59 @@
+{
+  "design": "Motor_v2",
+  "setup": "Steady",
+  "profile_file": "profile_Motor_v2_Steady.prof",
+  "mesh_lines": [
+    "Global                 00:00:01   00:00:01  95.9 M  Nodes: 108742, Faces: 19762, Cells: 71436, Override min. gap - (6.667e-05, 1.667e-04, 1.667e-04)",
+    "Total Nodes: 108742, Total Faces: 19762, Total Cells: 71436"
+  ],
+  "monitors": {
+    "T_winding": {
+      "0": {
+        "Variation": {
+          "X": [
+            0.0,
+            "mm"
+          ]
+        },
+        "Temperature": {
+          "Unit": "cel",
+          "Value": [
+            62.99770507812502
+          ]
+        }
+      }
+    },
+    "T_case": {
+      "0": {
+        "Variation": {
+          "X": [
+            0.0,
+            "mm"
+          ]
+        },
+        "Temperature": {
+          "Unit": "cel",
+          "Value": [
+            57.586633300781216
+          ]
+        }
+      }
+    },
+    "T_ambient": {
+      "0": {
+        "Variation": {
+          "X": [
+            0.0,
+            "mm"
+          ]
+        },
+        "Temperature": {
+          "Unit": "cel",
+          "Value": [
+            22.005426025390648
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+v_mps,P_W,solve_ok,solve_min,T_winding,T_case,T_ambient,R_ca_K_per_W,R_wc_K_per_W,gain,note,design,inlet
+0.25,3.92,True,,55.407,49.95,22.001,7.1298,1.3922,1.2731,,Motor_v2_Fan,-Y cross-flow
+0.5,3.92,True,,50.722,45.252,22.0,5.9316,1.3955,1.5303,,Motor_v2_Fan,-Y cross-flow
+0.75,3.92,True,,48.691,43.217,22.0,5.4124,1.3964,1.6771,,Motor_v2_Fan,-Y cross-flow
+1.0,3.92,True,,47.226,41.753,22.0,5.039,1.3961,1.8014,,Motor_v2_Fan,-Y cross-flow
+1.5,3.92,True,,45.748,40.274,22.0,4.6618,1.3964,1.9471,,Motor_v2_Fan,-Y cross-flow
+2.0,3.92,True,,44.69,39.218,22.0,4.3924,1.3958,2.0665,,Motor_v2_Fan,-Y cross-flow
+2.5,3.92,True,,44.094,38.623,22.0,4.2405,1.3958,2.1405,,Motor_v2_Fan,-Y cross-flow
+3.5,3.92,True,,42.821,37.353,22.0,3.9167,1.3949,2.3175,,Motor_v2_Fan,-Y cross-flow
+5.0,3.92,True,,41.546,36.078,22.0,3.5914,1.3948,2.5274,,Motor_v2_Fan,-Y cross-flow

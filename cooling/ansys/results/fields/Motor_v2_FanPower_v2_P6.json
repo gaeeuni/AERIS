@@ -1,0 +1,13 @@
+{
+ "design": "Motor_v2_FanPower",
+ "setup": "Steady : SteadyState",
+ "v_mps": 2.0,
+ "power_W": 6.0,
+ "T_winding": 56.86916503906252,
+ "T_case": 48.4919372558594,
+ "T_ambient": 22.000054931640648,
+ "inlet": "-Y cross-flow",
+ "tag": "Motor_v2_FanPower_v2_P6",
+ "field_T_winding_pt": 56.86914946886961,
+ "field_T_case_pt": 48.491937160156084
+}

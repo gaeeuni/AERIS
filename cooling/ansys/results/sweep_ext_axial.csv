@@ -1,0 +1,3 @@
+v_mps,P_W,solve_ok,solve_min,T_winding,T_case,T_ambient,R_ca_K_per_W,R_wc_K_per_W,gain,note,design,inlet
+1.0,3.92,True,3.7,47.468,41.982,22.002,5.097,1.3994,1.7809,,Motor_v2_FanAxial,-X axial
+2.0,3.92,True,3.8,44.989,39.506,22.001,4.4656,1.3985,2.0327,,Motor_v2_FanAxial,-X axial

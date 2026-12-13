@@ -1,0 +1,13 @@
+{
+ "design": "Motor_v2_HeatUp",
+ "setup": "HeatUp : Transient",
+ "v_mps": 0.0,
+ "power_W": 3.92,
+ "time_s": 1800,
+ "T_winding": 55.64266357421883,
+ "T_case": 50.45952758789065,
+ "T_ambient": 22.021905517578148,
+ "tag": "Motor_v2_HeatUp_v0_P3p92_t1800",
+ "field_T_winding_pt": 55.64265485491073,
+ "field_T_case_pt": 50.459525321930656
+}

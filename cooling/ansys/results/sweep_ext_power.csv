@@ -1,0 +1,5 @@
+v_mps,P_W,solve_ok,solve_min,T_winding,T_case,T_ambient,R_ca_K_per_W,R_wc_K_per_W,gain,note,design,inlet
+0.0,2.0,True,2.1,42.976,40.207,22.046,9.0808,1.3842,nan,"v=0 in a fan design: ZeroEquation turbulence + zero-velocity inlet face (= wall); NOT comparable with Motor_v2 natural convection (laminar, all faces open) - compare only within the same design (e.g. 2 W vs 6 W)",Motor_v2_FanPower,-Y cross-flow
+0.0,6.0,True,2.9,77.246,68.938,22.069,7.8113,1.3847,nan,"v=0 in a fan design: ZeroEquation turbulence + zero-velocity inlet face (= wall); NOT comparable with Motor_v2 natural convection (laminar, all faces open) - compare only within the same design (e.g. 2 W vs 6 W)",Motor_v2_FanPower,-Y cross-flow
+2.0,2.0,True,3.7,33.499,30.707,22.0,4.3536,1.396,2.085,,Motor_v2_FanPower,-Y cross-flow
+2.0,6.0,True,3.8,56.869,48.492,22.0,4.4153,1.3962,2.0558,,Motor_v2_FanPower,-Y cross-flow

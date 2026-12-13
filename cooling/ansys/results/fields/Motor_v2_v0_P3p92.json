@@ -1,0 +1,13 @@
+{
+ "design": "Motor_v2",
+ "setup": "Steady : SteadyState",
+ "v_mps": 0.0,
+ "power_W": 3.92,
+ "T_winding": 62.99770507812502,
+ "T_case": 57.586633300781216,
+ "T_ambient": 22.005426025390648,
+ "inlet": "none (natural convection)",
+ "tag": "Motor_v2_v0_P3p92",
+ "field_T_winding_pt": 62.9976857710858,
+ "field_T_case_pt": 57.58663821845922
+}

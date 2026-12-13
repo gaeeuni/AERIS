@@ -1,0 +1,14 @@
+{
+  "power_W": 3.92,
+  "dT_case_inf_K": 15.905,
+  "tau_s": 538.6,
+  "tau_min": 8.98,
+  "R_ca_K_per_W": 4.057,
+  "C_J_per_K": 132.7,
+  "R_wc_K_per_W_end": 1.381,
+  "fit_rmse_K": 0.091,
+  "design": "Motor_v2_FanHeatUp",
+  "v_mps": 2.0,
+  "tau_nat_s": 1062.5,
+  "R_ca_ss_from_speed_sweep": "compare with sweep_ext_speed.csv / fan_sweep.csv"
+}

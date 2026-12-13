@@ -1,0 +1,12 @@
+SolutionName,Steady : SteadyState
+DesignVariation,
+
+
+Entity Type,Geometry Type,Entity,Quantity,Side,Normal,Mesh,Min,Max,Mean,Stdev,Area/Volume,Variation
+Object,Volume,Region,Temperature[C],Default,,Reduced,22,57.6236,22.3948,2.39582,0.00609484 m^3,
+Object,Volume,FrontCap,Temperature[C],Default,,Reduced,57.3507,57.5734,57.4868,0.0460175,7.45293e-06 m^3,
+Object,Volume,Stator,Temperature[C],Default,,Reduced,57.3164,57.6851,57.5014,0.0659345,1.35548e-05 m^3,
+Object,Volume,RearCap,Temperature[C],Default,,Reduced,57.3706,57.6501,57.5054,0.0587647,7.63232e-06 m^3,
+Object,Volume,WindingCore,Temperature[C],Default,,Reduced,57.4691,63.0415,59.6141,1.55105,1.27143e-05 m^3,
+Object,Volume,FrontBoss,Temperature[C],Default,,Reduced,57.4251,57.5548,57.5292,0.0180879,7.47869e-07 m^3,
+Object,Volume,Shaft,Temperature[C],Default,,Reduced,53.5315,57.4476,54.9406,1.16839,4.47503e-07 m^3,
